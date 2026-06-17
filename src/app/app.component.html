@@ -1,0 +1,14 @@
+<mat-toolbar class="occ-toolbar">
+  <span class="occ-toolbar__brand">
+    <mat-icon aria-hidden="true">celebration</mat-icon>
+    Occasio
+  </span>
+  <nav class="occ-toolbar__nav">
+    <a mat-button routerLink="/bookings" routerLinkActive="occ-toolbar__link--active">Bookings</a>
+    <a mat-button routerLink="/dashboard" routerLinkActive="occ-toolbar__link--active">Dashboard</a>
+  </nav>
+</mat-toolbar>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

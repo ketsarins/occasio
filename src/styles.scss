@@ -1,0 +1,129 @@
+@use '@angular/material' as mat;
+
+// ---------------------------------------------------------------------------
+// Occasio design tokens
+// A celebration-themed palette: ink navy for structure, a warm coral for
+// primary actions, and champagne gold as the accent reserved for highlights
+// (confirmed status, dashboard accents). Kept restrained everywhere else so
+// the data — bookings, dates, names — stays the most prominent thing on screen.
+// ---------------------------------------------------------------------------
+:root {
+  --occ-navy: #1b2a4a;
+  --occ-navy-light: #34466e;
+  --occ-coral: #e8604c;
+  --occ-coral-dark: #c94a38;
+  --occ-gold: #d4a857;
+  --occ-cream: #fbf7f1;
+  --occ-slate: #5c6470;
+  --occ-success: #4c9a75;
+  --occ-warning: #d4a857;
+  --occ-error: #d1473a;
+  --occ-border: #e6e1d8;
+
+  --occ-font-display: 'Fraunces', Georgia, serif;
+  --occ-font-body: 'Plus Jakarta Sans', Roboto, sans-serif;
+}
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: mat.$violet-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: (
+        plain-family: var(--occ-font-body),
+        brand-family: var(--occ-font-display),
+      ),
+      density: 0,
+    )
+  );
+
+  // Pull our own brand colors over the generated Material tokens so
+  // components (buttons, tabs, FAB) read as "Occasio", not generic Material.
+  --mat-sys-primary: var(--occ-coral);
+  --mat-sys-on-primary: #fff;
+  --mat-sys-secondary: var(--occ-navy);
+  --mat-sys-on-secondary: #fff;
+  --mat-sys-surface: var(--occ-cream);
+  --mat-sys-on-surface: var(--occ-navy);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--occ-font-body);
+  background: var(--occ-cream);
+  color: var(--occ-navy);
+}
+
+h1,
+h2,
+h3,
+.occ-display {
+  font-family: var(--occ-font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+// Status chip helpers shared across the booking table and the dashboard.
+.occ-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.occ-status--pending {
+  color: var(--occ-warning);
+  background: color-mix(in srgb, var(--occ-warning) 16%, white);
+}
+
+.occ-status--confirmed {
+  color: var(--occ-success);
+  background: color-mix(in srgb, var(--occ-success) 16%, white);
+}
+
+.occ-status--cancelled {
+  color: var(--occ-error);
+  background: color-mix(in srgb, var(--occ-error) 16%, white);
+}
+
+.occ-status--completed {
+  color: var(--occ-slate);
+  background: color-mix(in srgb, var(--occ-slate) 16%, white);
+}
+
+.occ-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 4vw, 32px) 64px;
+}
+
+.occ-card {
+  border-radius: 16px;
+  border: 1px solid var(--occ-border);
+  background: #fff;
+}

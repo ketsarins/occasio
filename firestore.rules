@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Demo-friendly rules for this portfolio project: anyone who has the
+    // Firebase web config can read and write the `bookings` collection.
+    // That's fine for a public demo with low-stakes, throwaway data — it is
+    // NOT how you'd ship a real production app.
+    match /bookings/{bookingId} {
+      allow read, write: if true;
+    }
+
+    // Everything else stays locked down by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
+// --- Production-style alternative (not active) -----------------------------
+// Once you add Firebase Authentication and want only signed-in staff to
+// manage bookings (while still letting anyone read availability), swap the
+// `bookings` match block above for something like:
+//
+// match /bookings/{bookingId} {
+//   allow read: if true;
+//   allow write: if request.auth != null;
+// }

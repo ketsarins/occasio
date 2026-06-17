@@ -1,0 +1,20 @@
+.occ-form-dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  max-height: 70vh;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.occ-form-dialog__row {
+  display: flex;
+  gap: 12px;
+
+  mat-form-field {
+    flex: 1;
+  }
+}

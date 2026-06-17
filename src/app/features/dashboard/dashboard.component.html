@@ -1,0 +1,81 @@
+<section class="occ-page">
+  <header class="occ-dashboard__header">
+    <h1 class="occ-display">Dashboard</h1>
+    <p>A quick snapshot of how bookings are trending.</p>
+  </header>
+
+  @if (loading()) {
+    <div class="occ-dashboard__loading">
+      <mat-spinner diameter="32"></mat-spinner>
+      <p>Crunching the numbers…</p>
+    </div>
+  } @else {
+    <div class="occ-dashboard__stats">
+      <mat-card class="occ-card occ-stat-card">
+        <mat-icon>event</mat-icon>
+        <div>
+          <span class="occ-stat-card__value">{{ stats().total }}</span>
+          <span class="occ-stat-card__label">Total bookings</span>
+        </div>
+      </mat-card>
+
+      <mat-card class="occ-card occ-stat-card">
+        <mat-icon>upcoming</mat-icon>
+        <div>
+          <span class="occ-stat-card__value">{{ stats().upcoming }}</span>
+          <span class="occ-stat-card__label">Upcoming</span>
+        </div>
+      </mat-card>
+
+      <mat-card class="occ-card occ-stat-card">
+        <mat-icon>task_alt</mat-icon>
+        <div>
+          <span class="occ-stat-card__value">{{ stats().byStatus.Confirmed }}</span>
+          <span class="occ-stat-card__label">Confirmed</span>
+        </div>
+      </mat-card>
+
+      <mat-card class="occ-card occ-stat-card">
+        <mat-icon>hourglass_top</mat-icon>
+        <div>
+          <span class="occ-stat-card__value">{{ stats().byStatus.Pending }}</span>
+          <span class="occ-stat-card__label">Pending</span>
+        </div>
+      </mat-card>
+    </div>
+
+    <div class="occ-dashboard__charts">
+      <mat-card class="occ-card occ-chart-card">
+        <h2>Bookings by occasion</h2>
+        <div class="occ-chart-card__canvas">
+          <canvas baseChart [data]="occasionChartData()" [options]="occasionChartOptions" type="bar"></canvas>
+        </div>
+      </mat-card>
+
+      <mat-card class="occ-card occ-chart-card">
+        <h2>Bookings by status</h2>
+        <div class="occ-chart-card__canvas">
+          <canvas baseChart [data]="statusChartData()" [options]="statusChartOptions" type="doughnut"></canvas>
+        </div>
+      </mat-card>
+    </div>
+
+    <mat-card class="occ-card occ-upcoming">
+      <h2>Upcoming celebrations</h2>
+      @if (upcomingBookings().length === 0) {
+        <p class="occ-upcoming__empty">Nothing on the calendar yet — bookings will show up here once scheduled.</p>
+      } @else {
+        <ul class="occ-upcoming__list">
+          @for (booking of upcomingBookings(); track booking.id) {
+            <li>
+              <span class="occ-upcoming__date">{{ booking.eventDate | date: 'MMM d' }}</span>
+              <span class="occ-upcoming__name">{{ booking.celebrantName }}</span>
+              <span class="occ-upcoming__type">{{ booking.occasionType }}</span>
+              <span [class]="'occ-status occ-status--' + booking.status.toLowerCase()">{{ booking.status }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </mat-card>
+  }
+</section>

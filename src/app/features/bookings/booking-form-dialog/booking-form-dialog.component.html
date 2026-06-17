@@ -1,0 +1,125 @@
+<h2 mat-dialog-title>{{ isEditMode ? 'Edit booking' : 'New booking' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-dialog-content class="occ-form-dialog__content">
+    <mat-form-field appearance="outline">
+      <mat-label>Celebrant name</mat-label>
+      <input matInput formControlName="celebrantName" placeholder="e.g. Mia Hoffmann" />
+      @if (form.controls.celebrantName.hasError('required')) {
+        <mat-error>Celebrant name is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Occasion</mat-label>
+      <mat-select formControlName="occasionType">
+        @for (type of occasionTypes; track type) {
+          <mat-option [value]="type">{{ type }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div class="occ-form-dialog__row">
+      <mat-form-field appearance="outline">
+        <mat-label>Event date</mat-label>
+        <input matInput type="date" formControlName="eventDate" />
+        @if (form.controls.eventDate.hasError('required')) {
+          <mat-error>Date is required.</mat-error>
+        }
+        @if (form.controls.eventDate.hasError('pastDate')) {
+          <mat-error>Date can't be in the past.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Event time</mat-label>
+        <input matInput type="time" formControlName="eventTime" />
+        @if (form.controls.eventTime.hasError('required')) {
+          <mat-error>Time is required.</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Venue</mat-label>
+      <input matInput formControlName="venue" placeholder="e.g. Sunshine Hall" />
+      @if (form.controls.venue.hasError('required')) {
+        <mat-error>Venue is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="occ-form-dialog__row">
+      <mat-form-field appearance="outline">
+        <mat-label>Guest count</mat-label>
+        <input matInput type="number" min="1" formControlName="guestCount" />
+        @if (form.controls.guestCount.hasError('required') || form.controls.guestCount.hasError('min')) {
+          <mat-error>Enter at least 1 guest.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Budget (optional)</mat-label>
+        <input matInput type="number" min="0" formControlName="budget" />
+        <span matTextPrefix>€&nbsp;</span>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Theme (optional)</mat-label>
+      <input matInput formControlName="theme" placeholder="e.g. Superheroes" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Contact name</mat-label>
+      <input matInput formControlName="contactName" />
+      @if (form.controls.contactName.hasError('required')) {
+        <mat-error>Contact name is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="occ-form-dialog__row">
+      <mat-form-field appearance="outline">
+        <mat-label>Contact email</mat-label>
+        <input matInput type="email" formControlName="contactEmail" />
+        @if (form.controls.contactEmail.hasError('required')) {
+          <mat-error>Email is required.</mat-error>
+        }
+        @if (form.controls.contactEmail.hasError('email')) {
+          <mat-error>Enter a valid email.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Contact phone</mat-label>
+        <input matInput formControlName="contactPhone" placeholder="+49 30 1234567" />
+        @if (form.controls.contactPhone.hasError('required')) {
+          <mat-error>Phone is required.</mat-error>
+        }
+        @if (form.controls.contactPhone.hasError('invalidPhone')) {
+          <mat-error>Enter a valid phone number.</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status">
+        @for (status of bookingStatuses; track status) {
+          <mat-option [value]="status">{{ status }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Notes (optional)</mat-label>
+      <textarea matInput formControlName="notes" rows="2"></textarea>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-raised-button color="primary" type="submit">
+      {{ isEditMode ? 'Save changes' : 'Create booking' }}
+    </button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,37 @@
+.occ-toolbar {
+  background: var(--occ-navy);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 4vw, 32px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.occ-toolbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--occ-font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.occ-toolbar__nav {
+  display: flex;
+  gap: 4px;
+
+  a {
+    color: rgba(255, 255, 255, 0.78);
+  }
+}
+
+.occ-toolbar__link--active {
+  color: #fff !important;
+  font-weight: 600;
+}
+
+main {
+  min-height: calc(100vh - 64px);
+}
